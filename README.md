@@ -1,59 +1,66 @@
-# Estrutura de Dados I - Python
+# Estruturas de Dados em Python
 
-# 📚 Estruturas de Dados - Guia Completo
+Repositório de estudos e implementações práticas de estruturas de dados fundamentais, gerenciamento de memória e resolução de problemas reais em Python.
 
-Este repositório contém um estudo detalhado sobre Estruturas de Dados, abordando desde conceitos introdutórios até aplicações práticas. 
+![Estrutura de Dados](assets/5b900809-4057-4edf-ace1-92a4464c6075.png)
 
-![Estrutura de Dados I](assets/5b900809-4057-4edf-ace1-92a4464c6075.png)
+## Objetivo
 
+Consolidar os fundamentos de algoritmos e estruturas de dados por meio de explicações teóricas e scripts executáveis em Python, cobrindo desde alocação de memória até estruturas lineares (listas, filas e pilhas) e um estudo de caso de atendimento técnico.
 
-## 📌 Estrutura do Repositório
-Cada seção do estudo está organizada em pastas, contendo arquivos explicativos (`README.md`) e exemplos práticos em código (`exemplo.py`).
+## Arquitetura e Organização do Repositório
 
-### 1️⃣ **Introdução às Estruturas de Dados**
-📂 **Pasta:** `Introdução`
-- 📄 `README.md`: Explica o que são estruturas de dados e sua importância.
+```mermaid
+flowchart LR
+    A["EstruturasDeDados"] --> B["Introdução"]
+    A --> C["Definição-Importância"]
+    A --> D["Conceitos-Fundamentais"]
+    D --> D1["Alocação-Estática"]
+    D --> D2["Alocação-Dinâmica"]
+    A --> E["Estruturas-Lineares"]
+    E --> E1["Listas"]
+    E --> E2["Filas"]
+    E --> E3["Pilhas"]
+    A --> F["PROBLEMA_PRATICO.py (Fila de Suporte)"]
+```
 
-### 2️⃣ **Definição e Importância das Estruturas de Dados no Desenvolvimento de Programas**
-📂 **Pasta:** `Definição-Importância`
-- 📄 `README.md`: Explica a diferença entre estruturas de dados lineares e não lineares.
-- 📄 `exemplo.py`: Mostra como a escolha correta de estruturas de dados impacta o desempenho do programa.
+Cada diretório contém documentação (`README.md`) e exemplos práticos em Python (`exemplo.py`).
 
-### 3️⃣ **Conceitos Fundamentais: Variáveis, Tipos de Dados e Alocação de Memória**
-📂 **Pasta:** `Conceitos-Fundamentais`
-  - 📂 **Alocação-Estática**
-    - 📄 `README.md`: Explica a alocação de memória estática.
-    - 📄 `exemplo.py`: Código demonstrando a alocação estática.
-  - 📂 **Alocação-Dinâmica**
-    - 📄 `README.md`: Explica a alocação de memória dinâmica.
-    - 📄 `exemplo.py`: Código demonstrando a alocação dinâmica.
+## Como Rodar Localmente
 
-### 4️⃣ **Visão Geral das Estruturas Lineares: Listas, Filas e Pilhas**
-📂 **Pasta:** `Estruturas-Lineares`
-  - 📂 **Listas**
-    - 📄 `README.md`: Explicação sobre listas e suas operações.
-    - 📄 `exemplo.py`: Código demonstrando o uso de listas.
-  - 📂 **Filas**
-    - 📄 `README.md`: Explicação sobre filas e suas operações.
-    - 📄 `exemplo.py`: Código demonstrando o uso de filas.
-  - 📂 **Pilhas**
-    - 📄 `README.md`: Explicação sobre pilhas e suas operações.
-    - 📄 `exemplo.py`: Código demonstrando o uso de pilhas.
+Pré-requisito: **Python 3.10+**
 
-### 5️⃣ **Aplicação Prática: Gerenciamento de Chamados de Suporte Técnico**
-📂 **Pasta Raiz**
-- 📄 `PROBLEMA_PRATICO.md`: Explicação do problema prático.
-- 📄 `PROBLEMA_PRATICO.py`: Implementação do sistema de chamados utilizando filas.
+```bash
+git clone https://github.com/OLIVEIRA028/EstruturasDeDados.git
+cd EstruturasDeDados
 
----
+# Executar a aplicação prática de fila de chamados (FIFO)
+python3 PROBLEMA_PRATICO.py
+```
 
-## 📖 Referências
+Para executar um exemplo específico de estrutura linear:
 
-1. **Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.** - Introduction to Algorithms. MIT Press.
-2. **Goodrich, M. T., & Tamassia, R.** - Data Structures and Algorithms in Python. Wiley.
-3. **Sedgewick, R., & Wayne, K.** - Algorithms. Addison-Wesley.
-4. **Aho, A. V., Hopcroft, J. E., & Ullman, J. D.** - Data Structures and Algorithms. Addison-Wesley.
-5. **Knuth, D. E.** - The Art of Computer Programming. Addison-Wesley.
-6. **Livro Base:** 📖 *Carvalho, T. L. - Estruturas de Dados: Domine as práticas essenciais em C, Java, C#, Python e JavaScript.* Casa do Código.
+```bash
+python3 Estruturas-Lineares/Filas/exemplo.py
+```
 
-Estas referências foram utilizadas para embasar a documentação e os exemplos práticos contidos neste repositório.
+## Exemplos de Uso
+
+O arquivo `PROBLEMA_PRATICO.py` implementa a classe `SuporteTecnico` utilizando `collections.deque` para gerenciar chamados em ordem FIFO (*First-In, First-Out*):
+
+```python
+suporte = SuporteTecnico()
+suporte.adicionar_chamado("Problema de conexão")
+suporte.adicionar_chamado("Erro no sistema")
+suporte.visualizar_fila()   # ['Problema de conexão', 'Erro no sistema']
+suporte.atender_chamado()   # Atendendo chamado: Problema de conexão
+```
+
+## Referências
+
+- Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. — *Introduction to Algorithms*. MIT Press.
+- Goodrich, M. T., & Tamassia, R. — *Data Structures and Algorithms in Python*. Wiley.
+- Sedgewick, R., & Wayne, K. — *Algorithms*. Addison-Wesley.
+- Aho, A. V., Hopcroft, J. E., & Ullman, J. D. — *Data Structures and Algorithms*. Addison-Wesley.
+- Knuth, D. E. — *The Art of Computer Programming*. Addison-Wesley.
+- Carvalho, T. L. — *Estruturas de Dados: Domine as práticas essenciais em C, Java, C#, Python e JavaScript*. Casa do Código.
